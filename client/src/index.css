@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─── */
+:root {
+  --color-bg-primary:   #05081a;
+  --color-bg-secondary: #090e28;
+  --color-bg-card:      #0f1535;
+  --color-border:       rgba(255,255,255,0.08);
+  --color-text-primary: #e8edf8;
+  --color-text-muted:   rgba(232,237,248,0.55);
+  --color-accent:       #29a3f5;
+  --color-accent-glow:  rgba(41,163,245,0.3);
+  --color-success:      #10b981;
+  --color-danger:       #ef4444;
+  --color-warning:      #f59e0b;
+  --color-purple:       #8b5cf6;
+  --sidebar-width:      260px;
+  --sidebar-collapsed:  72px;
+  --navbar-height:      68px;
+}
+
+.light {
+  --color-bg-primary:   #f0f4ff;
+  --color-bg-secondary: #e8edf8;
+  --color-bg-card:      #ffffff;
+  --color-border:       rgba(0,0,0,0.08);
+  --color-text-primary: #0f1535;
+  --color-text-muted:   rgba(15,21,53,0.55);
+  --color-accent:       #0d83e8;
+}
+
+/* ─── Base ─── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+/* ─── Glass Card ─── */
+@layer components {
+  .glass-card {
+    background: rgba(15, 21, 53, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+  }
+  .glass-card:hover {
+    border-color: rgba(41,163,245,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(41,163,245,0.1);
+  }
+
+  .glass-card-light {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #29a3f5, #0d83e8);
+    box-shadow: 0 4px 14px rgba(13,131,232,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(13,131,232,0.6);
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 text-sm font-medium;
+    color: var(--color-text-muted);
+  }
+  .sidebar-item:hover {
+    background: rgba(41,163,245,0.08);
+    color: var(--color-text-primary);
+  }
+  .sidebar-item.active {
+    background: linear-gradient(135deg, rgba(41,163,245,0.15), rgba(139,92,246,0.08));
+    color: var(--color-accent);
+    box-shadow: 0 0 0 1px rgba(41,163,245,0.15);
+  }
+
+  .stat-up   { @apply text-emerald-400; }
+  .stat-down { @apply text-red-400; }
+
+  .glow-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  }
+}
+
+/* ─── Gradient backgrounds ─── */
+.bg-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(41,163,245,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.07) 0%, transparent 50%),
+    var(--color-bg-primary);
+}
+
+/* ─── Animated counter ─── */
+@keyframes count-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.animate-count { animation: count-up 0.5s ease-out forwards; }
+
+/* ─── Recharts customisation ─── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(9,14,40,0.95) !important;
+  border: 1px solid rgba(41,163,245,0.2) !important;
+  border-radius: 12px !important;
+  color: #e8edf8 !important;
+  font-family: 'Cairo', sans-serif !important;
+  direction: rtl;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255,255,255,0.04) !important;
+}
+
+/* ─── Mobile bottom nav safe area ─── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .bottom-nav-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ─── Mobile Keyboard Fix ─── */
+@media (max-width: 767px) {
+  /* Hides the BottomNav when any input is focused to prevent keyboard overlap */
+  body:has(input:focus, textarea:focus, select:focus) .bottom-nav-safe {
+    display: none !important;
+  }
+}
